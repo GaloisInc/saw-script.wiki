@@ -14,6 +14,9 @@ let my_spec = do {
     // Used in OpenSSL memory management functions
     init_global "allow_customize";
     init_global "malloc_debug_func";
+    init_global "malloc_ex_func";
+    init_global "malloc_func";
+
     // ...
 }
 ```
