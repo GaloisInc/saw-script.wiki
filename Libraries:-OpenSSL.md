@@ -16,6 +16,7 @@ let my_spec = do {
     init_global "malloc_debug_func";
     init_global "malloc_ex_func";
     init_global "malloc_func";
+    init_global "digest_table";
 
     // ...
 }
