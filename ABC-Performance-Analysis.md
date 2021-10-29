@@ -7,6 +7,7 @@ SAW 0.8 includes a linked-in version of ABC and uses the `saw-core-aig` package 
 * The `w4_abc_verilog` tactic converts the goal to Verilog using What4 and sends it to an external ABC process.
 * The `w4_abc_aiger` tactic converts the goal to AIGER format using the bit blaster in the `aig` library applied to TODO.
 
+# Benchmarks
 One set of benchmarks, written to exist as `props.saw` in some arbitrary sub-directory of the `saw-script` repo:
 
 ````
@@ -114,3 +115,7 @@ include "props.saw";
 ````
 
 In this case, `w4_abc_aiger` is commented out because it often runs for an extremely long time. I've checked the offline AIGER mode, which uses the same bit-blaster and AIGER writer, and it's fast. So the problem is in the encoding of the formula as an AIG.
+
+# Early Conclusions
+
+It seems, unfortunately, that most of these benchmarks are slower when going through What4. The `sbv_abc` tactic is usually faster than `w4_abc_smtlib2`, and the old `abc` tactic is usually faster than the new `w4_abc_aiger` (sometimes drastically so).
