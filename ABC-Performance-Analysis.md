@@ -5,7 +5,7 @@ SAW 0.8 includes a linked-in version of ABC and uses the `saw-core-aig` package 
 * The `sbv_abc` tactic converts the goal to SMT-Lib2 using SBV and sends it to an external ABC process.
 * The `w4_abc_smtlib2` tactic converts the goal to SMT-Lib2 using What4 and sends it to an external ABC process.
 * The `w4_abc_verilog` tactic converts the goal to Verilog using What4 and sends it to an external ABC process.
-* The `w4_abc_aiger` tactic converts the goal to AIGER format using the bit blaster in the `aig` library applied to TODO.
+* The `w4_abc_aiger` tactic converts the goal to AIGER format and sends it to an external ABC process. I just realized while writing this that it _doesn't_ use What4, and therefore is misleadingly named.
 
 # Benchmarks
 One set of benchmarks, written to exist as `props.saw` in some arbitrary sub-directory of the `saw-script` repo:
@@ -118,4 +118,4 @@ In this case, `w4_abc_aiger` is commented out because it often runs for an extre
 
 # Early Conclusions
 
-It seems, unfortunately, that most of these benchmarks are slower when going through What4. The `sbv_abc` tactic is usually faster than `w4_abc_smtlib2`, and the old `abc` tactic is usually faster than the new `w4_abc_aiger` (sometimes drastically so).
+It seems, unfortunately, that most of these benchmarks are slower when going through What4. The `sbv_abc` tactic is usually faster than `w4_abc_smtlib2` or `w4_abc_verilog`. The old `abc` tactic is also usually faster than the new `w4_abc_aiger` (sometimes drastically so), but given that they use very similar execution paths, this is somewhat mysterious.
